@@ -1,9 +1,21 @@
+using MyFirstApi.Data;
+using Microsoft.EntityFrameworkCore;
+using MyFirstApi.Services;
 var builder = WebApplication.CreateBuilder(args);
+
+// Add SQLite connection
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+    // Add services
+builder.Services.AddScoped<UserService>();
 
 // Add services to the container.
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddControllers(); //just now
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+
 
 var app = builder.Build();
 
