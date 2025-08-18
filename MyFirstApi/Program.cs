@@ -29,7 +29,7 @@ if (app.Environment.IsDevelopment())
 // Redirect root URL to Swagger
 app.MapGet("/", () => Results.Redirect("/swagger"));
 // app.UseHttpsRedirection();
-
+app.MapControllers();
 var summaries = new[]
 {
     "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"

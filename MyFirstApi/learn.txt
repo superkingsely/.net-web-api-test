@@ -43,3 +43,16 @@
   }
 }
 https://github.com/Netcode-Hub
+
+if u update ur model then u must run these command
+dotnet ef migrations add AddEmailToUser
+dotnet ef database update
+
+
+Verify migration:
+After updating, open your DB (with DB Browser for SQLite or sqlite3) and check:
+
+PRAGMA table_info(Users);
+
+
+You should see Id, Name, and Email.

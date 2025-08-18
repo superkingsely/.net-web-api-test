@@ -30,11 +30,20 @@ namespace MyFirstApi.Controllers
             return Ok(user);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> Create(User user)
-        {
-            var newUser = await _userService.AddUserAsync(user);
-            return CreatedAtAction(nameof(GetById), new { id = newUser.Id }, newUser);
-        }
+       [HttpPost]
+public async Task<IActionResult> Create(User user)
+{
+    try
+    {
+        var newUser = await _userService.AddUserAsync(user);
+        return CreatedAtAction(nameof(GetById), new { id = newUser.Id }, newUser);
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Error in Create User: {ex.Message}");
+        Console.WriteLine(ex.StackTrace);
+        return StatusCode(500, "An error occurred while creating the user.");
+    }
+}
     }
 }

@@ -1,4 +1,4 @@
-dotnet watch run --launch-profile http
+dotnet watch run --launch-profile http for d csproj folder
 
 dotnet add package Microsoft.EntityFrameworkCore
 dotnet add package Microsoft.EntityFrameworkCore.Sqlite
